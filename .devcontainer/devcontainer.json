@@ -1,0 +1,38 @@
+{
+  "name": "bot",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "stopCompose",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "esbenp.prettier-vscode",
+        "ms-vscode.vscode-json",
+        "formulahendry.auto-rename-tag",
+        "christian-kohler.path-intellisense"
+      ],
+      "settings": {
+        "typescript.preferences.importModuleSpecifier": "relative"
+      }
+    }
+  },
+  "forwardPorts": [5000, 3306, 8081],
+  "portsAttributes": {
+    "5000": {
+      "label": "bot",
+      "onAutoForward": "notify"
+    },
+    "3306": {
+      "label": "Mysql",
+      "onAutoForward": "silent"
+    },
+    "8081": {
+      "label": "Adminer",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "echo 'Dev Container Ready!'",
+  "remoteUser": "root"
+}
